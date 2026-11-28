@@ -1,0 +1,23 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+state/*.json
+TestResults/
+
+# Keep only the canonical connectome build input and game carrier. Other files
+# under this directory are generated scratch artifacts and should not be staged.
+assets/connectome/*
+!assets/connectome/
+!assets/connectome/malecns-v1.0.flyb.gz
+!assets/connectome/malecns-human-v1.flyb.gz
+!assets/connectome/malecns-human-v1.png
+!assets/connectome/human-motor-augmentation.json
+!assets/connectome/trained-weights.json
+_backup/
+obj/
+bin/
+artifacts/
+*.user
+dist/

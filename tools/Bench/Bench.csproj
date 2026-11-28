@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>Bench</AssemblyName>
+    <RootNamespace>Mod.Bench</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <StartupObject>Mod.Bench.Program</StartupObject>
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="..\..\src\Core\ConnectomeAsset.cs" Link="src\Core\ConnectomeAsset.cs" />
+    <Compile Include="..\..\src\Core\ConnectomeAssetReader.cs" Link="src\Core\ConnectomeAssetReader.cs" />
+    <Compile Include="..\..\src\Core\LifBrain.cs" Link="src\Core\LifBrain.cs" />
+    <Compile Include="..\..\src\Core\LifBrain.Learning.cs" Link="src\Core\LifBrain.Learning.cs" />
+    <Compile Include="..\..\src\Core\LearnedPolicy.g.cs" Link="src\Core\LearnedPolicy.g.cs" />
+    <Compile Include="..\..\src\Core\LifBrainFactory.cs" Link="src\Core\LifBrainFactory.cs" />
+    <Compile Include="..\..\src\Core\FlyMotorCommand.cs" Link="src\Core\FlyMotorCommand.cs" />
+    <Compile Include="..\..\src\Core\SensoryFrame.cs" Link="src\Core\SensoryFrame.cs" />
+    <Compile Include="..\..\src\Core\IBodyActuator.cs" Link="src\Core\IBodyActuator.cs" />
+    <Compile Include="..\..\src\Core\IBodySensor.cs" Link="src\Core\IBodySensor.cs" />
+    <Compile Include="..\..\src\Adapters\PersonMotorCommand.cs" Link="src\Adapters\PersonMotorCommand.cs" />
+    <Compile Include="..\..\src\UI\ManualInputState.cs" Link="src\UI\ManualInputState.cs" />
+    <Compile Include="..\..\src\UI\BrainMap.cs" Link="src\UI\BrainMap.cs" />
+    <Compile Include="..\..\src\UI\TelemetryLayout.cs" Link="src\UI\TelemetryLayout.cs" />
+    <Compile Include="..\..\tests\PersonConnectome.Runtime.Tests\Core\GameApiStubs.cs" Link="stubs\GameApiStubs.cs" />
+  </ItemGroup>
+</Project>

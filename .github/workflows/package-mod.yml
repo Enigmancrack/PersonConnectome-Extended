@@ -1,0 +1,73 @@
+name: Package People Playground mod
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore test projects
+        run: dotnet restore PersonConnectome.slnx
+
+      - name: Verify formatting
+        run: dotnet format PersonConnectome.slnx --verify-no-changes --no-restore
+
+      - name: Build runtime tests
+        run: dotnet build tests/PersonConnectome.Runtime.Tests/PersonConnectome.Runtime.Tests.csproj -c Release --no-restore
+
+      - name: Run runtime tests
+        run: dotnet test tests/PersonConnectome.Runtime.Tests/PersonConnectome.Runtime.Tests.csproj -c Release --no-build --no-restore
+
+      - name: Verify benchmark command
+        run: dotnet run --project tests/PersonConnectome.Runtime.Tests -c Release --no-build --no-restore -- --benchmark
+
+      - name: Verify mapping-report command
+        run: dotnet run --project tests/PersonConnectome.Runtime.Tests -c Release --no-build --no-restore -- --mapping-report
+
+      - name: Run adapter tests
+        run: dotnet test tests/PersonConnectome.Adapter.Tests/PersonConnectome.Adapter.Tests.csproj -c Release --no-restore
+
+      - name: Check mod source safety
+        shell: pwsh
+        run: ./scripts/ai/Test-ModSourceSafety.ps1
+
+      - name: Check deployment discovery logic
+        shell: pwsh
+        run: ./scripts/ai/Test-DeployDiscovery.ps1
+
+  package:
+    needs: validate
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Build deployed mod files
+        shell: pwsh
+        run: |
+          ./scripts/deploy/Package-Mod.ps1 -OutputDirectory artifacts/PersonConnectome-Mod
+
+      - name: Upload mod files
+        uses: actions/upload-artifact@v4
+        with:
+          name: PersonConnectome-Mod
+          path: artifacts/PersonConnectome-Mod
+          if-no-files-found: error
