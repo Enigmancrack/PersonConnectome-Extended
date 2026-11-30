@@ -2389,8 +2389,12 @@ static void BundledPayloadIdentity()
     True(brain.BrainMap.Classes.Length > 0, "real asset superclass list unavailable");
     Console.WriteLine("SOMA located=" + brain.BrainMap.LocatedCount + " displayed=" + brain.BrainMap.Points.Length);
 
-    // Dump the soma map for offline visualization.
-    var dumpPath = "/tmp/opencode/brainmap.csv";
+    // Dump the soma map for offline visualization. The path must stay portable:
+    // an absolute "/tmp/opencode" only exists on the author's machine and made
+    // every scenario fail on the Windows CI runner.
+    var dumpDirectory = Path.Combine(Path.GetTempPath(), "opencode");
+    Directory.CreateDirectory(dumpDirectory);
+    var dumpPath = Path.Combine(dumpDirectory, "brainmap.csv");
     using (var w = new StreamWriter(dumpPath))
     {
         w.WriteLine("neuronId,x,z,category,className");

@@ -2,7 +2,7 @@
 """Visualize the PersonConnectome brain map.
 
 Prerequisite: run the runtime test suite once (it dumps the soma map to
-/tmp/opencode/brainmap.csv) or set BRAINMAP_CSV to a dump produced by the
+<tempdir>/opencode/brainmap.csv) or set BRAINMAP_CSV to a dump produced by the
 BundledPayloadIdentity test. Then run this script to regenerate the PNGs.
 
 Output:
@@ -10,13 +10,13 @@ Output:
   brainmap_human.png     - appended human circuits only
   brainmap_density.png   - soma x-position density
 """
-import csv, os
+import csv, os, tempfile
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-csv_path = os.environ.get("BRAINMAP_CSV", "/tmp/opencode/brainmap.csv")
+csv_path = os.environ.get("BRAINMAP_CSV", os.path.join(tempfile.gettempdir(), "opencode", "brainmap.csv"))
 out_dir = os.environ.get("OUT_DIR", os.path.dirname(os.path.abspath(__file__)) + "/../artifacts/viz")
 os.makedirs(out_dir, exist_ok=True)
 
